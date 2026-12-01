@@ -1,0 +1,62 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alligant Jewels - Collections</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">💎 Alligant Jewels</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Collections</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">Our Complete Collection</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500" alt="Necklace">
+                <h3>Blue Topaz Necklace</h3>
+                <p class="price">Rs. 4,500</p>
+                <button class="btn" onclick="addToCart('Blue Topaz Necklace')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500" alt="Ring">
+                <h3>Purple Solitaire Ring</h3>
+                <p class="price">Rs. 3,200</p>
+                <button class="btn" onclick="addToCart('Purple Solitaire Ring')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500" alt="Earrings">
+                <h3>Silver Pearl Earrings</h3>
+                <p class="price">Rs. 2,800</p>
+                <button class="btn" onclick="addToCart('Silver Pearl Earrings')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500" alt="Bracelet">
+                <h3>Lavender Charm Bracelet</h3>
+                <p class="price">Rs. 2,500</p>
+                <button class="btn" onclick="addToCart('Lavender Charm Bracelet')">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Alligant Jewels. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function addToCart(itemName) {
+            alert(itemName + " has been added to your cart!");
+        }
+    </script>
+
+</body>
+</html>
