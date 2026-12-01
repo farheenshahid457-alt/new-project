@@ -1,0 +1,213 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Alligant Jewels</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #faf8f5;
+            color: #2c2c2c;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #dcd73f;
+            color: #1f2bda;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d4af37;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: #f0f0f0;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        /* Form Container */
+        .container {
+            max-width: 520px;
+            width: 90%;
+            margin: 60px auto;
+            background: #ffffff;
+            padding: 36px;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid #d4af37;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 24px;
+            font-size: 1.8rem;
+            color: #1a1a1a;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px;
+            background-color: #1a1a1a;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #d4af37;
+            color: #1a1a1a;
+        }
+
+        .status-msg {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            background-color: #1a1a1a;
+            color: #aaa;
+            text-align: center;
+            padding: 18px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">💎 Alligant Jewels</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Collections</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <form id="contactForm" class="contact-form" onsubmit="submitForm(event)">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phoneInput">Phone / WhatsApp Number</label>
+                <input
+                    type="tel"
+                    id="phoneInput"
+                    inputmode="numeric"
+                    maxlength="10"
+                    placeholder="Max 10 digits (e.g. 3001234567)"
+                    oninput="allowOnlyDigits(this)"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message / Custom Order Details</label>
+                <textarea id="message" rows="5" placeholder="Write your message or custom order details..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn">Send Message</button>
+            <p id="statusMsg" class="status-msg"></p>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Alligant Jewels. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function allowOnlyDigits(input) {
+            input.value = input.value.replace(/\D/g, "").slice(0, 10);
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            const phone = document.getElementById("phoneInput").value;
+            const statusMsg = document.getElementById("statusMsg");
+
+            if (!/^\d{1,10}$/.test(phone)) {
+                statusMsg.style.display = "block";
+                statusMsg.style.color = "#c0392b";
+                statusMsg.textContent = "Please enter a valid number with up to 10 digits only.";
+                return;
+            }
+
+            statusMsg.style.display = "block";
+            statusMsg.style.color = "#27ae60";
+            statusMsg.textContent = "Thank you! Your message has been sent. We will contact you soon.";
+            
+            document.getElementById("contactForm").reset();
+        }
+    </script>
+
+</body>
+</html>
